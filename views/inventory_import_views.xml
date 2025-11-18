@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_inventory_import_tree" model="ir.ui.view">
+        <field name="name">inventory.import.tree</field>
+        <field name="model">inventory.import</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="inventory_title"/>
+                <field name="inventory_category"/>
+                <field name="total_items"/>
+                <field name="last_sync"/>
+                <field name="sync_status"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_inventory_import_form" model="ir.ui.view">
+        <field name="name">inventory.import.form</field>
+        <field name="model">inventory.import</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="api_token" password="True"/>
+                            <field name="api_url"/>
+                        </group>
+                        <group>
+                            <field name="last_sync" readonly="1"/>
+                            <field name="sync_status" readonly="1"/>
+                            <field name="total_items" readonly="1"/>
+                            <field name="last_updated" readonly="1"/>
+                        </group>
+                    </group>
+                    
+                    <button name="import_data" type="object" string="Import Data" class="btn-primary"/>
+                    
+                    <group string="Inventory Information" attrs="{'invisible': [('total_items', '=', 0)]}">
+                        <field name="inventory_title" readonly="1"/>
+                        <field name="inventory_description" readonly="1"/>
+                        <field name="inventory_category" readonly="1"/>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Fields">
+                            <field name="field_ids" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="field_type"/>
+                                    <field name="description"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Statistics">
+                            <field name="statistic_ids" readonly="1">
+                                <tree>
+                                    <field name="statistic_type"/>
+                                    <field name="field_name"/>
+                                    <field name="average_value"/>
+                                    <field name="min_value"/>
+                                    <field name="max_value"/>
+                                    <field name="count"/>
+                                    <field name="most_frequent_value"/>
+                                    <field name="frequency_percentage"/>
+                                    <field name="true_percentage"/>
+                                    <field name="completion_rate"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_inventory_import_search" model="ir.ui.view">
+        <field name="name">inventory.import.search</field>
+        <field name="model">inventory.import</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="inventory_title"/>
+                <field name="inventory_category"/>
+                <field name="sync_status"/>
+                <filter string="Successful Syncs" name="successful_syncs" domain="[('sync_status', '=', 'success')]"/>
+                <filter string="Failed Syncs" name="failed_syncs" domain="[('sync_status', '=', 'failed')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_inventory_import" model="ir.actions.act_window">
+        <field name="name">Inventory Imports</field>
+        <field name="res_model">inventory.import</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
